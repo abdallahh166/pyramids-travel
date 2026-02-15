@@ -1,0 +1,18 @@
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAuthStore } from '@/store/authStore';
+
+const ProtectedRoute = () => {
+  const { isAuthenticated, isAdmin, isLoading } = useAuthStore();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="w-8 h-8 border-4 border-accent border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return isAuthenticated && isAdmin ? <Outlet /> : <Navigate to="/admin/login" replace />;
+};
+
+export default ProtectedRoute;

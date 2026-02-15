@@ -1,0 +1,15 @@
+# Frontend
+Frontend/node_modules/
+Frontend/dist/
+
+# Backend
+backend/src/**/bin/
+backend/src/**/obj/
+
+# VS
+.vs/
+*.user
+*.suo
+
+# Env
+.env
